@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Triply — Smart Travel Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-bg" aria-hidden="true"></div>
+
+  <header class="site-header header-bar">
+    <a href="#" class="logo" data-nav="home" aria-label="Triply home">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span class="logo-text">Triply</span>
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <button type="button" class="nav-link active" data-nav="home">Home</button>
+      <button type="button" class="nav-link" data-nav="explore">Explore</button>
+      <button type="button" class="nav-link" data-nav="planner">Planner</button>
+      <button type="button" class="nav-link" data-nav="trips">Trips</button>
+      <button type="button" class="nav-link" data-nav="profile">Profile</button>
+    </nav>
+    <div class="header-actions">
+      <div class="currency-toggle" role="group" aria-label="Currency">
+        <button type="button" class="curr-btn active" data-currency="USD">$</button>
+        <button type="button" class="curr-btn" data-currency="PHP">₱</button>
+      </div>
+      <button type="button" class="theme-toggle" aria-label="Toggle dark mode" title="Theme">
+        <span class="theme-icon sun">☀</span>
+        <span class="theme-icon moon">☾</span>
+      </button>
+      <button type="button" class="btn btn-primary header-cta" data-nav="planner">Start Planning</button>
+    </div>
+    <button type="button" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div class="mobile-drawer panel-raised" id="mobile-drawer" hidden>
+    <button type="button" class="nav-link" data-nav="home">Home</button>
+    <button type="button" class="nav-link" data-nav="explore">Explore</button>
+    <button type="button" class="nav-link" data-nav="planner">Planner</button>
+    <button type="button" class="nav-link" data-nav="trips">Trips</button>
+    <button type="button" class="nav-link" data-nav="profile">Profile</button>
+  </div>
+
+  <main id="app-main">
+    <!-- HOME -->
+    <section class="view view-home active" id="view-home" data-view="home">
+      <div class="home-hero-ota">
+        <div class="home-hero-inner reveal">
+          <h1 class="home-title">Plan your dream trip, your way</h1>
+          <p class="home-subtitle">Search a destination, compare ideas, and build a day-by-day itinerary—clear and simple, like the tools you already trust for travel.</p>
+
+          <div class="home-search-panel panel-raised" role="search">
+            <label class="home-search-label" for="hero-search">Where are you going?</label>
+            <div class="home-search-row">
+              <div class="hero-search-inner">
+                <input type="search" id="hero-search" placeholder="City or country (e.g. Paris, Tokyo, Bali)" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-suggestions" aria-autocomplete="list" />
+                <div class="search-suggestions" id="search-suggestions" role="listbox" hidden></div>
+              </div>
+              <button type="button" class="btn btn-primary btn-search-wide" id="hero-search-btn">Search</button>
+            </div>
+          </div>
+
+          <div class="home-hero-actions">
+            <button type="button" class="btn btn-primary btn-lg" data-nav="planner">Start planning</button>
+            <button type="button" class="btn btn-secondary btn-lg" data-nav="explore">Browse destinations</button>
+            <button type="button" class="btn btn-tertiary btn-lg" data-nav="planner" data-focus-planner>Open itinerary builder</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-below">
+        <section class="section featured-section">
+          <div class="section-head reveal">
+            <h2>Popular destinations</h2>
+            <p>Rated places with sample budgets—pick one to start your plan.</p>
+          </div>
+          <div class="card-grid stagger-parent" id="featured-destinations"></div>
+        </section>
+
+        <section class="section popular-strip">
+          <div class="section-head reveal">
+            <h2>Trending now</h2>
+          </div>
+          <div class="popular-chips stagger-parent" id="popular-chips"></div>
+        </section>
+
+        <section class="section sample-preview panel-raised reveal">
+          <div class="sample-inner">
+            <div>
+              <p class="section-kicker">Sample itinerary</p>
+              <h3>48 hours in Tokyo</h3>
+              <p class="muted">Shibuya, teamLab, Tsukiji, and a late-night ramen run—structured for real days and costs.</p>
+              <ul class="sample-list" id="sample-tokyo-list"></ul>
+              <button type="button" class="btn btn-primary" data-nav="planner" data-load-sample="tokyo">Use this template</button>
+            </div>
+            <div class="sample-map-wrap">
+              <div class="map-ui" id="home-map-preview" aria-label="Map preview"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- EXPLORE -->
+    <section class="view" id="view-explore" data-view="explore" hidden>
+      <div class="view-head reveal">
+        <h1>Explore</h1>
+        <p class="muted">Filter by region, budget, or popularity. Select a card to open it in the planner.</p>
+      </div>
+      <div class="filters-bar panel-raised reveal">
+        <div class="filter-group">
+          <label for="filter-continent">Continent</label>
+          <select id="filter-continent">
+            <option value="all">All</option>
+            <option value="Europe">Europe</option>
+            <option value="Asia">Asia</option>
+            <option value="North America">North America</option>
+            <option value="Oceania">Oceania</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-budget">Budget</label>
+          <select id="filter-budget">
+            <option value="all">Any</option>
+            <option value="low">Economy</option>
+            <option value="mid">Comfort</option>
+            <option value="high">Premium</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-pop">Popularity</label>
+          <select id="filter-pop">
+            <option value="all">All</option>
+            <option value="trending">Trending</option>
+            <option value="classic">Classics</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-secondary" id="filter-reset">Reset filters</button>
+      </div>
+      <div class="card-grid explore-grid stagger-parent" id="explore-grid"></div>
+    </section>
+
+    <!-- PLANNER -->
+    <section class="view" id="view-planner" data-view="planner" hidden>
+      <div class="view-head reveal">
+        <h1>Planner</h1>
+        <p class="muted">Move activities between days. Your budget and map update automatically.</p>
+      </div>
+      <div class="planner-layout">
+        <div class="planner-main panel-raised reveal">
+          <div class="planner-toolbar">
+            <div class="day-tabs" id="day-tabs" role="tablist"></div>
+            <div class="planner-toolbar-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="add-activity-btn">+ Add activity</button>
+              <button type="button" class="btn btn-tertiary btn-sm" id="save-trip-btn">Save to Trips</button>
+            </div>
+          </div>
+          <div class="day-panels" id="day-panels"></div>
+          <p class="drag-hint muted"><span class="kbd">Drag</span> between days · <span class="kbd">Drop</span> to reorder</p>
+        </div>
+        <aside class="planner-side">
+          <div class="budget-card panel-raised reveal delay-1">
+            <h2>Budget</h2>
+            <div class="budget-total">
+              <span class="label">Estimated total</span>
+              <strong id="budget-total">$0</strong>
+            </div>
+            <div class="budget-breakdown" id="budget-breakdown"></div>
+            <div class="budget-daily" id="budget-daily"></div>
+          </div>
+          <div class="map-card panel-raised reveal delay-2">
+            <h2>Map</h2>
+            <div class="map-ui map-ui-lg map-ui--planner" id="planner-map" aria-label="Itinerary map" role="application"></div>
+            <div class="map-legend" id="map-legend"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TRIPS -->
+    <section class="view" id="view-trips" data-view="trips" hidden>
+      <div class="view-head reveal">
+        <h1>My trips</h1>
+        <p class="muted">Saved on this device. Drag the handle on a card to reorder. Open to edit in the planner.</p>
+      </div>
+      <div class="trips-empty panel-raised" id="trips-empty">
+        <p>No saved trips yet.</p>
+        <button type="button" class="btn btn-primary" data-nav="planner">Create an itinerary</button>
+      </div>
+      <div class="trips-grid stagger-parent" id="trips-grid" role="list" aria-label="Saved trips"></div>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="view" id="view-profile" data-view="profile" hidden>
+      <div class="profile-layout">
+        <div class="profile-card panel-raised reveal">
+          <div class="profile-avatar" aria-hidden="true">T</div>
+          <h1>Traveler</h1>
+          <p class="muted">Triply account (demo)</p>
+          <div class="profile-stats">
+            <div><strong id="profile-trip-count">0</strong><span>Saved trips</span></div>
+            <div><strong id="profile-dest-count">6</strong><span>Destinations</span></div>
+          </div>
+        </div>
+        <div class="profile-prefs panel-raised reveal delay-1">
+          <h2>Preferences</h2>
+          <label class="pref-row">
+            <span>Email updates (demo)</span>
+            <input type="checkbox" checked disabled />
+          </label>
+          <label class="pref-row">
+            <span>Budget reminders</span>
+            <input type="checkbox" id="pref-budget" checked />
+          </label>
+          <label class="pref-row">
+            <span>Show prices in PHP</span>
+            <input type="checkbox" id="pref-php" />
+          </label>
+          <p class="muted small">Theme and currency match the header.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden></div>
+  <div class="modal panel-raised" id="activity-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <h2 id="modal-title">Add activity</h2>
+    <form id="activity-form" class="activity-form">
+      <label>Title<input type="text" name="title" required placeholder="e.g. Museum visit" /></label>
+      <label>Type
+        <select name="type">
+          <option value="attraction">Attraction</option>
+          <option value="food">Food</option>
+          <option value="transport">Transport</option>
+        </select>
+      </label>
+      <label>Cost (USD)<input type="number" name="cost" min="0" step="1" value="25" /></label>
+      <label>Category
+        <select name="category">
+          <option value="hotel">Hotel</option>
+          <option value="food">Food</option>
+          <option value="transport">Transport</option>
+        </select>
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="modal-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Add</button>
+      </div>
+    </form>
+  </div>
+
+  <footer class="site-footer">
+    <span>© Triply</span>
+    <span class="footer-tag">Plan clearly. Travel with confidence.</span>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
